@@ -1,0 +1,1067 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Younès Marouf - Technicien Support & Développeur</title>
+  <link href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    :root {
+      --primary: #0066cc;
+      --secondary: #00a8e8;
+      --dark: #1a1a2e;
+      --light: #f8f9fa;
+      --accent: #00ffee;
+      --text: #333;
+      --shadow: rgba(0, 102, 204, 0.2);
+    }
+
+    html {
+      scroll-behavior: smooth;
+      font-size: 62.5%;
+    }
+
+    body {
+      background: var(--light);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    /* Header */
+    header {
+      position: fixed;
+      top: 0;
+      width: 100%;
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(10px);
+      box-shadow: 0 2px 20px rgba(0, 0, 0, 0.1);
+      z-index: 1000;
+      padding: 1.5rem 5%;
+    }
+
+    nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      max-width: 1400px;
+      margin: 0 auto;
+    }
+
+    .logo {
+      font-size: 2.4rem;
+      font-weight: 700;
+      color: var(--primary);
+      text-decoration: none;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 3rem;
+      list-style: none;
+    }
+
+    .nav-links a {
+      font-size: 1.6rem;
+      color: var(--text);
+      text-decoration: none;
+      font-weight: 500;
+      transition: color 0.3s;
+      position: relative;
+    }
+
+    .nav-links a::after {
+      content: '';
+      position: absolute;
+      bottom: -5px;
+      left: 0;
+      width: 0;
+      height: 2px;
+      background: var(--primary);
+      transition: width 0.3s;
+    }
+
+    .nav-links a:hover::after,
+    .nav-links a.active::after {
+      width: 100%;
+    }
+
+    .menu-toggle {
+      display: none;
+      font-size: 2.8rem;
+      color: var(--primary);
+      cursor: pointer;
+    }
+
+    /* Hero Section */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      padding: 10rem 5% 5rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute;
+      width: 200%;
+      height: 200%;
+      background: radial-gradient(circle, rgba(255,255,255,0.1) 1px, transparent 1px);
+      background-size: 50px 50px;
+      animation: move 20s linear infinite;
+    }
+
+    @keyframes move {
+      0% { transform: translate(0, 0); }
+      100% { transform: translate(50px, 50px); }
+    }
+
+    .hero-content {
+      max-width: 900px;
+      display: flex;
+      justify-content: center;
+      text-align: center;
+      align-items: center;
+      z-index: 1;
+    }
+
+    .hero-text h1 {
+      font-size: 5.5rem;
+      color: white;
+      margin-bottom: 2rem;
+      line-height: 1.2;
+    }
+
+    .hero-text h1 span {
+      background: linear-gradient(45deg, #00ffee, #00a8e8);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .hero-text h2 {
+      font-size: 3rem;
+      color: rgba(255, 255, 255, 0.9);
+      margin-bottom: 2rem;
+      font-weight: 400;
+    }
+
+    .hero-text p {
+      font-size: 1.8rem;
+      color: rgba(255, 255, 255, 0.8);
+      margin-bottom: 3rem;
+      line-height: 1.8;
+    }
+
+    .hero-buttons {
+      justify-content: center;
+      display: flex;
+      gap: 2rem;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 1.5rem 3.5rem;
+      font-size: 1.6rem;
+      font-weight: 600;
+      text-decoration: none;
+      border-radius: 50px;
+      transition: all 0.3s;
+      cursor: pointer;
+      border: none;
+    }
+
+    .btn-primary {
+      background: white;
+      color: var(--primary);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+    }
+
+    .btn-secondary {
+      background: transparent;
+      color: white;
+      border: 2px solid white;
+    }
+
+    .btn-secondary:hover {
+      background: white;
+      color: var(--primary);
+    }
+
+    .hero-image {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .profile-card {
+      background: rgba(255, 255, 255, 0.1);
+      backdrop-filter: blur(10px);
+      border-radius: 30px;
+      padding: 3rem;
+      border: 2px solid rgba(255, 255, 255, 0.2);
+    }
+
+    .profile-img {
+      width: 300px;
+      height: 300px;
+      border-radius: 20px;
+      object-fit: cover;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+    }
+
+    /* Section Styles */
+    section {
+      padding: 8rem 5%;
+      max-width: 1400px;
+      margin: 0 auto;
+    }
+
+    .section-title {
+      font-size: 4rem;
+      text-align: center;
+      margin-bottom: 5rem;
+      color: var(--dark);
+      position: relative;
+      padding-bottom: 2rem;
+    }
+
+    .section-title::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 100px;
+      height: 4px;
+      background: linear-gradient(90deg, var(--primary), var(--secondary));
+      border-radius: 2px;
+    }
+
+    /* About Section */
+    .about-content {
+      display: grid;
+      grid-template-columns: 1fr 2fr;
+      gap: 5rem;
+      align-items: start;
+    }
+
+    .about-info {
+      background: white;
+      padding: 3rem;
+      border-radius: 20px;
+      box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+    }
+
+    .info-item {
+      display: flex;
+      align-items: center;
+      gap: 1.5rem;
+      margin-bottom: 2rem;
+      font-size: 1.6rem;
+    }
+
+    .info-item i {
+      font-size: 2.4rem;
+      color: var(--primary);
+    }
+
+    .about-details h3 {
+      font-size: 2.8rem;
+      margin-bottom: 2rem;
+      color: var(--dark);
+    }
+
+    .about-details p {
+      font-size: 1.7rem;
+      line-height: 1.8;
+      margin-bottom: 2rem;
+      color: #555;
+    }
+
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 2rem;
+      margin-top: 3rem;
+    }
+
+    .skill-category h4 {
+      font-size: 1.8rem;
+      color: var(--primary);
+      margin-bottom: 1rem;
+    }
+
+    .skill-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .tag {
+      background: linear-gradient(135deg, var(--primary), var(--secondary));
+      color: white;
+      padding: 0.8rem 1.5rem;
+      border-radius: 20px;
+      font-size: 1.4rem;
+      font-weight: 500;
+    }
+
+    /* Experience Section */
+    .experience {
+      background: white;
+    }
+
+    .timeline {
+      position: relative;
+      max-width: 1000px;
+      margin: 0 auto;
+    }
+
+    .timeline::before {
+      content: '';
+      position: absolute;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 4px;
+      height: 100%;
+      background: linear-gradient(180deg, var(--primary), var(--secondary));
+    }
+
+    .timeline-item {
+      margin-bottom: 5rem;
+      position: relative;
+    }
+
+    .timeline-item:nth-child(odd) .timeline-content {
+      margin-left: auto;
+    }
+
+    .timeline-content {
+      background: var(--light);
+      padding: 3rem;
+      border-radius: 20px;
+      width: 45%;
+      position: relative;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+      transition: transform 0.3s;
+    }
+
+    .timeline-content:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 15px 40px rgba(0, 0, 0, 0.15);
+    }
+
+    .timeline-date {
+      font-size: 1.6rem;
+      color: var(--primary);
+      font-weight: 700;
+      margin-bottom: 1rem;
+    }
+
+    .timeline-content h3 {
+      font-size: 2.2rem;
+      margin-bottom: 1rem;
+      color: var(--dark);
+    }
+
+    .timeline-content p {
+      font-size: 1.5rem;
+      color: #666;
+      line-height: 1.6;
+    }
+
+    .timeline-dot {
+      position: absolute;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 20px;
+      height: 20px;
+      background: var(--primary);
+      border-radius: 50%;
+      border: 4px solid white;
+      box-shadow: 0 0 0 4px var(--primary);
+      top: 0;
+    }
+
+    /* Services Section */
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 3rem;
+    }
+
+    .service-card {
+      background: white;
+      padding: 4rem 3rem;
+      border-radius: 20px;
+      text-align: center;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+      transition: all 0.3s;
+      border: 2px solid transparent;
+    }
+
+    .service-card:hover {
+      transform: translateY(-10px);
+      border-color: var(--primary);
+      box-shadow: 0 20px 50px rgba(0, 102, 204, 0.2);
+    }
+
+    .service-icon {
+      font-size: 5rem;
+      color: var(--primary);
+      margin-bottom: 2rem;
+    }
+
+    .service-card h3 {
+      font-size: 2.2rem;
+      margin-bottom: 1.5rem;
+      color: var(--dark);
+    }
+
+    .service-card p {
+      font-size: 1.5rem;
+      color: #666;
+      line-height: 1.8;
+    }
+
+    /* Projects Section */
+    .projects {
+      background: white;
+    }
+
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+      gap: 3rem;
+    }
+
+    .project-card {
+      background: var(--light);
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+      transition: transform 0.3s;
+    }
+
+    .project-card:hover {
+      transform: translateY(-10px);
+    }
+
+    .project-image {
+      height: 250px;
+      background: linear-gradient(135deg, var(--primary), var(--secondary));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 6rem;
+      color: white;
+    }
+
+    .project-info {
+      padding: 3rem;
+    }
+
+    .project-info h3 {
+      font-size: 2.2rem;
+      margin-bottom: 1.5rem;
+      color: var(--dark);
+    }
+
+    .project-info p {
+      font-size: 1.5rem;
+      color: #666;
+      margin-bottom: 2rem;
+      line-height: 1.6;
+    }
+
+    .project-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .project-tag {
+      background: var(--primary);
+      color: white;
+      padding: 0.5rem 1.2rem;
+      border-radius: 15px;
+      font-size: 1.3rem;
+    }
+
+    /* Contact Section */
+    .contact-content {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 5rem;
+    }
+
+    .contact-info {
+      display: flex;
+      flex-direction: column;
+      gap: 3rem;
+    }
+
+    .contact-item {
+      display: flex;
+      align-items: center;
+      gap: 2rem;
+      padding: 2rem;
+      background: white;
+      border-radius: 15px;
+      box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+    }
+
+    .contact-item i {
+      font-size: 3rem;
+      color: var(--primary);
+    }
+
+    .contact-item div h4 {
+      font-size: 1.8rem;
+      margin-bottom: 0.5rem;
+      color: var(--dark);
+    }
+
+    .contact-item div p {
+      font-size: 1.5rem;
+      color: #666;
+    }
+
+    .contact-form {
+      background: white;
+      padding: 4rem;
+      border-radius: 20px;
+      box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+    }
+
+    .form-group {
+      margin-bottom: 2.5rem;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 1.5rem;
+      margin-bottom: 1rem;
+      color: var(--dark);
+      font-weight: 600;
+    }
+
+    .form-group input,
+    .form-group textarea {
+      width: 100%;
+      padding: 1.5rem;
+      font-size: 1.5rem;
+      border: 2px solid #e0e0e0;
+      border-radius: 10px;
+      transition: border-color 0.3s;
+      font-family: inherit;
+    }
+
+    .form-group input:focus,
+    .form-group textarea:focus {
+      outline: none;
+      border-color: var(--primary);
+    }
+
+    .form-group textarea {
+      resize: vertical;
+      min-height: 150px;
+    }
+
+    /* Footer */
+    footer {
+      background: var(--dark);
+      color: white;
+      padding: 4rem 5%;
+      text-align: center;
+    }
+
+    .social-links {
+      display: flex;
+      justify-content: center;
+      gap: 2rem;
+      margin-bottom: 2rem;
+    }
+
+    .social-links a {
+      width: 50px;
+      height: 50px;
+      background: rgba(255, 255, 255, 0.1);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2rem;
+      color: white;
+      transition: all 0.3s;
+    }
+
+    .social-links a:hover {
+      background: var(--primary);
+      transform: translateY(-5px);
+    }
+
+    footer p {
+      font-size: 1.5rem;
+      color: rgba(255, 255, 255, 0.7);
+    }
+
+    /* Responsive */
+    @media (max-width: 968px) {
+      .nav-links {
+        display: none;
+      }
+
+      .menu-toggle {
+        display: block;
+      }
+
+      .hero-content {
+        grid-template-columns: 1fr;
+        text-align: center;
+      }
+
+      .hero-text h1 {
+        font-size: 4rem;
+      }
+
+      .about-content {
+        grid-template-columns: 1fr;
+      }
+
+      .timeline::before {
+        left: 0;
+      }
+
+      .timeline-content {
+        width: calc(100% - 50px);
+        margin-left: 50px !important;
+      }
+
+      .timeline-dot {
+        left: 0;
+      }
+
+      .contact-content {
+        grid-template-columns: 1fr;
+      }
+
+      .skills-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <nav>
+      <a href="#home" class="logo">YM</a>
+      <ul class="nav-links">
+        <li><a href="#home" class="active">Accueil</a></li>
+        <li><a href="#about">À propos</a></li>
+        <li><a href="#experience">Parcours</a></li>
+        <li><a href="#services">Services</a></li>
+        <li><a href="#projects">Projets</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+      <i class='bx bx-menu menu-toggle'></i>
+    </nav>
+  </header>
+
+  <section class="hero" id="home">
+    <div class="hero-content">
+      <div class="hero-text">
+        <h1>Bonjour, je suis <span>Younès Marouf</span></h1>
+        <h2>Technicien Support Helpdesk & Développeur</h2>
+        <p>Passionné par l'informatique et le développement, je propose des solutions techniques innovantes et un support de qualité.</p>
+        <div class="hero-buttons">
+          <a href="#contact" class="btn btn-primary">Me contacter</a>
+          <a href="#projects" class="btn btn-secondary">Mes projets</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="about" id="about">
+    <h2 class="section-title">À propos de moi</h2>
+    <div class="about-content">
+      <div class="about-info">
+        <div class="info-item">
+          <i class='bx bx-map'></i>
+          <span>Argenteuil, 95100</span>
+        </div>
+        <div class="info-item">
+          <i class='bx bx-phone'></i>
+          <span>07.69.11.69.60</span>
+        </div>
+        <div class="info-item">
+          <i class='bx bx-envelope'></i>
+          <span><a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="1b626e35767a69746e7d5b7c767a727735787476">[email&#160;protected]</a></span>
+        </div>
+        <div class="info-item">
+          <i class='bx bx-cake'></i>
+          <span>20 ans</span>
+        </div>
+        <div class="info-item">
+          <i class='bx bx-globe'></i>
+          <span>Anglais - Niveau B1</span>
+        </div>
+      </div>
+
+      <div class="about-details">
+        <h3>Profil professionnel</h3>
+        <p>
+          Actuellement en BTS Services Informatiques aux Organisations, option SLAM, je recherche une alternance de 3 jours en entreprise et 2 jours à l'école. 
+        </p>
+        <p>
+          Avec une expérience en support informatique et en développement, je combine des compétences techniques solides avec un excellent relationnel. Mon esprit d'équipe, ma curiosité et ma détermination me permettent de m'adapter rapidement aux défis techniques.
+        </p>
+
+        <h3 style="margin-top: 3rem;">Compétences techniques</h3>
+        <div class="skills-grid">
+          <div class="skill-category">
+            <h4>Développement</h4>
+            <div class="skill-tags">
+              <span class="tag">HTML/CSS</span>
+              <span class="tag">PHP</span>
+              <span class="tag">C#</span>
+              <span class="tag">JavaScript</span>
+              <span class="tag">SQL</span>
+            </div>
+          </div>
+          <div class="skill-category">
+            <h4>Support & Systèmes</h4>
+            <div class="skill-tags">
+              <span class="tag">Windows</span>
+              <span class="tag">Linux</span>
+              <span class="tag">Helpdesk</span>
+              <span class="tag">EasyVista</span>
+              <span class="tag">ADMANAGE</span>
+            </div>
+          </div>
+          <div class="skill-category">
+            <h4>Gestion</h4>
+            <div class="skill-tags">
+              <span class="tag">UML</span>
+              <span class="tag">Merise</span>
+              <span class="tag">Visual Studio</span>
+              <span class="tag">MySQL</span>
+            </div>
+          </div>
+          <div class="skill-category">
+            <h4>Intérêts</h4>
+            <div class="skill-tags">
+              <span class="tag">Jiu-Jitsu</span>
+              <span class="tag">Randonnée</span>
+              <span class="tag">Voyages</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="experience" id="experience">
+    <h2 class="section-title">Mon parcours</h2>
+    <div class="timeline">
+      <div class="timeline-item">
+        <div class="timeline-dot"></div>
+        <div class="timeline-content">
+          <div class="timeline-date">Juillet - Août 2025</div>
+          <h3>Stage Assistant Informatique</h3>
+          <p><strong>EMEIS, Puteaux</strong></p>
+          <p>Configuration réseau, gestion de tickets EasyVista, maintenance matérielle et logicielle, support utilisateur, masterisation d'ordinateurs, gestion du parc informatique.</p>
+        </div>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-dot"></div>
+        <div class="timeline-content">
+          <div class="timeline-date">2025</div>
+          <h3>Contrat Vendeur-Caissier</h3>
+          <p><strong>Entreprise de distribution</strong></p>
+          <p>Service client, gestion des caisses, conseil et vente aux clients.</p>
+        </div>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-dot"></div>
+        <div class="timeline-content">
+          <div class="timeline-date">2024 - 2026</div>
+          <h3>BTS SIO - Option SLAM</h3>
+          <p><strong>INSTA Paris 5ème</strong></p>
+          <p>Solutions Logicielles et Applications Métiers - Développement d'applications, gestion de bases de données.</p>
+        </div>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-dot"></div>
+        <div class="timeline-content">
+          <div class="timeline-date">2023 - 2024</div>
+          <h3>BUT Réseaux et Télécommunications</h3>
+          <p><strong>IUT de Villetaneuse</strong></p>
+          <p>Formation en configuration et administration de réseaux informatiques.</p>
+        </div>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-dot"></div>
+        <div class="timeline-content">
+          <div class="timeline-date">2023</div>
+          <h3>Baccalauréat</h3>
+          <p><strong>Option Mathématiques Expertes</strong></p>
+          <p>Mathématiques, Physique, Chimie avec option Math Expert.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="services" id="services">
+    <h2 class="section-title">Mes services</h2>
+    <div class="services-grid">
+      <div class="service-card">
+        <i class='bx bx-support service-icon'></i>
+        <h3>Support Helpdesk</h3>
+        <p>Assistance utilisateur, diagnostic et résolution d'incidents, gestion de tickets avec EasyVista, support technique de niveau 1 et 2.</p>
+      </div>
+
+      <div class="service-card">
+        <i class='bx bx-code-alt service-icon'></i>
+        <h3>Développement Web</h3>
+        <p>Création de sites web et applications avec HTML, CSS, JavaScript, PHP. Développement frontend et backend avec bases de données MySQL.</p>
+      </div>
+
+      <div class="service-card">
+        <i class='bx bx-desktop service-icon'></i>
+        <h3>Développement Applicatif</h3>
+        <p>Développement d'applications desktop avec C# et WinForms, gestion de bases de données, Visual Studio.</p>
+      </div>
+
+      <div class="service-card">
+        <i class='bx bx-network-chart service-icon'></i>
+        <h3>Administration Système</h3>
+        <p>Configuration et administration de parcs informatiques, maintenance matérielle et logicielle, gestion Active Directory.</p>
+      </div>
+
+      <div class="service-card">
+        <i class='bx bx-server service-icon'></i>
+        <h3>Gestion de Parc</h3>
+        <p>Inventaire des équipements, configuration des postes, déploiement de logiciels, maintenance préventive et corrective.</p>
+      </div>
+
+      <div class="service-card">
+        <i class='bx bx-test-tube service-icon'></i>
+        <h3>Tests & Qualité</h3>
+        <p>Tests fonctionnels et d'intégration, validation des applications, débogage et optimisation du code.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="projects" id="projects">
+    <h2 class="section-title">Mes projets</h2>
+    <div class="projects-grid">
+      <div class="project-card">
+        <div class="project-image">
+          <i class='bx bx-cart'></i>
+        </div>
+        <div class="project-info">
+          <h3>Site E-commerce</h3>
+          <p>Création d'un site e-commerce complet avec HTML, CSS, JavaScript et base de données MySQL sur plateforme Wamp.</p>
+          <div class="project-tags">
+            <span class="project-tag">HTML</span>
+            <span class="project-tag">CSS</span>
+            <span class="project-tag">JavaScript</span>
+            <span class="project-tag">MySQL</span>
+            <span class="project-tag">PHP</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="project-card">
+        <div class="project-image">
+          <i class='bx bx-network-chart'></i>
+        </div>
+        <div class="project-info">
+          <h3>Configuration Réseau</h3>
+          <p>Configuration, administration et construction d'un réseau informatique complet avec services associés.</p>
+          <div class="project-tags">
+            <span class="project-tag">Réseaux</span>
+            <span class="project-tag">Administration</span>
+            <span class="project-tag">Configuration</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="project-card">
+        <div class="project-image">
+          <i class='bx bx-data'></i>
+        </div>
+        <div class="project-info">
+          <h3>Application de Gestion</h3>
+          <p>Développement d'une application WinForms en C# avec gestion de base de données MySQL pour le suivi d'activités.</p>
+          <div class="project-tags">
+            <span class="project-tag">C#</span>
+            <span class="project-tag">WinForms</span>
+            <span class="project-tag">MySQL</span>
+            <span class="project-tag">Visual Studio</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="contact" id="contact">
+    <h2 class="section-title">Me contacter</h2>
+    <div class="contact-content">
+      <div class="contact-info">
+        <div class="contact-item">
+          <i class='bx bx-map'></i>
+          <div>
+            <h4>Localisation</h4>
+            <p>Argenteuil, 95100</p>
+          </div>
+        </div>
+
+        <div class="contact-item">
+          <i class='bx bx-phone'></i>
+          <div>
+            <h4>Téléphone</h4>
+            <p>07.69.11.69.60</p>
+          </div>
+        </div>
+
+        <div class="contact-item">
+          <i class='bx bx-envelope'></i>
+          <div>
+            <h4>Email</h4>
+            <p><a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="aad3df84c7cbd8c5dfcceacdc7cbc3c684c9c5c7">[email&#160;protected]</a></p>
+          </div>
+        </div>
+
+        <div class="contact-item">
+          <i class='bx bx-briefcase'></i>
+          <div>
+            <h4>Disponibilité</h4>
+            <p>Alternance 3j/2j - Niveau Bac+2</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="contact-form">
+        <form>
+          <div class="form-group">
+            <label>Nom complet</label>
+            <input type="text" placeholder="Votre nom" required>
+          </div>
+
+          <div class="form-group">
+            <label>Email</label>
+            <input type="email" placeholder="votre@email.com" required>
+          </div>
+
+          <div class="form-group">
+            <label>Sujet</label>
+            <input type="text" placeholder="Objet de votre message">
+          </div>
+
+          <div class="form-group">
+            <label>Message</label>
+            <textarea placeholder="Votre message..." required></textarea>
+          </div>
+
+          <button type="submit" class="btn btn-primary">Envoyer le message</button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="social-links">
+      <a href="#"><i class='bx bxl-linkedin'></i></a>
+      <a href="#"><i class='bx bxl-github'></i></a>
+      <a href="#"><i class='bx bxl-instagram'></i></a>
+      <a href="#"><i class='bx bxl-twitter'></i></a>
+    </div>
+    <p>&copy; 2025 Younès Marouf. Tous droits réservés.</p>
+  </footer>
+
+  <script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>
+    // Smooth scroll for navigation
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener('click', function (e) {
+        e.preventDefault();
+        const target = document.querySelector(this.getAttribute('href'));
+        if (target) {
+          target.scrollIntoView({
+            behavior: 'smooth',
+            block: 'start'
+          });
+        }
+      });
+    });
+
+    // Active navigation link on scroll
+    window.addEventListener('scroll', () => {
+      let current = '';
+      const sections = document.querySelectorAll('section');
+      
+      sections.forEach(section => {
+        const sectionTop = section.offsetTop;
+        const sectionHeight = section.clientHeight;
+        if (pageYOffset >= (sectionTop - 200)) {
+          current = section.getAttribute('id');
+        }
+      });
+
+      document.querySelectorAll('.nav-links a').forEach(link => {
+        link.classList.remove('active');
+        if (link.getAttribute('href') === `#${current}`) {
+          link.classList.add('active');
+        }
+      });
+    });
+
+    // Mobile menu toggle
+    const menuToggle = document.querySelector('.menu-toggle');
+    const navLinks = document.querySelector('.nav-links');
+
+    menuToggle.addEventListener('click', () => {
+      navLinks.style.display = navLinks.style.display === 'flex' ? 'none' : 'flex';
+    });
+
+    // Form submission
+    document.querySelector('form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      alert('Merci pour votre message ! Je vous répondrai dans les plus brefs délais.');
+      e.target.reset();
+    });
+
+    // Intersection Observer for animations
+    const observerOptions = {
+      threshold: 0.1,
+      rootMargin: '0px 0px -100px 0px'
+    };
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.style.opacity = '1';
+          entry.target.style.transform = 'translateY(0)';
+        }
+      });
+    }, observerOptions);
